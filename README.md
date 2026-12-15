@@ -1,30 +1,5 @@
           <img width="480" height="480" alt="logo" src="https://github.com/user-attachments/assets/bef64f17-394d-4048-a18c-d6e2fac729d3" />
 
-<div align="center">
-
-&#x20; <img src="logo.png" alt="SphereTempMonitor Logo" width="110" />
-
-&#x20; <h1>SphereTempMonitor</h1>
-
-&#x20; <p><strong>Monitor de rendimiento y temperaturas en tiempo real ultra ligero para Windows con overlay transparente, alertas térmicas y soporte multi-GPU.</strong></p>
-
-
-
-&#x20; <p>
-
-&#x20;   <img src="https://shields.io" alt="Windows" />
-
-&#x20;   <img src="https://shields.io" alt="Python" />
-
-&#x20;   <img src="https://shields.io" alt="Licencia" />
-
-&#x20; </p>
-
-</div>
-
-
-
-\---
 
 
 
