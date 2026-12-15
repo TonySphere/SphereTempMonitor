@@ -3,19 +3,6 @@
 
 
 
-<div align="center">
-  <img src="logo.png" alt="SphereTempMonitor Logo" width="110" />
-  <h1>SphereTempMonitor</h1>
-  <p><strong>Monitor de rendimiento y temperaturas en tiempo real ultra ligero para Windows con overlay transparente, alertas térmicas y soporte multi-GPU.</strong></p>
-
-  <p>
-    <img src="https://shields.io" alt="Windows" />
-    <img src="https://shields.io" alt="Python" />
-    <img src="https://shields.io" alt="Licencia" />
-  </p>
-</div>
-
----
 
 ## ✨ Características principales
 
