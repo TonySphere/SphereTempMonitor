@@ -6,9 +6,9 @@
 
 * **👻 Overlay transparente *Click-Through*:** Muestra tus métricas flotando siempre visibles (*Always on Top*) sobre juegos en pantalla completa sin bordes y sobre la barra de tareas de Windows. Los clics atraviesan el texto por completo para no interrumpir tus partidas.
 * **🎯 Compatibilidad universal de hardware:**
-  * **CPU:** Lectura precisa y en tiempo real de los núcleos para procesadores **Intel** y **AMD Ryzen** (con instalación asistida del controlador firmado **PawnIO** para Windows 10/11).
-  * **GPU:** Soporte multi-marca para tarjetas gráficas dedicadas **NVIDIA, AMD Radeon e Intel** (se oculta automáticamente si solo usas gráficos integrados).
-  * **FPS y Batería:** Medición real de fotogramas por segundo (`FPS`) filtrada por la ventana activa y porcentaje de batería (`BAT`) para notebooks con alerta crítica al llegar al **20%**.
+* **CPU:** Lectura precisa y en tiempo real de los núcleos para procesadores **Intel** y **AMD Ryzen** (con instalación asistida del controlador firmado **PawnIO** para Windows 10/11).
+* **GPU:** Soporte multi-marca para tarjetas gráficas dedicadas **NVIDIA, AMD Radeon e Intel** (se oculta automáticamente si solo usas gráficos integrados).
+* **FPS y Batería:** Medición real de fotogramas por segundo (`FPS`) filtrada por la ventana activa y porcentaje de batería (`BAT`) para notebooks con alerta crítica al llegar al **20%**.
 * **🚦 Alertas térmicas inteligentes:** Cada temperatura cambia de color de forma independiente según su nivel: blanco neutro (`< 80 °C`), naranja de precaución (`80 °C – 90 °C`) y rojo crítico (`> 90 °C`).
 * **🎨 Modo Oscuro neón y Modo Claro minimalista:** Cambia entre el tema oscuro con diseño de circuito y texto flotante o un tema claro limpio, ajusta el tamaño de fuente y calibra su posición en cualquiera de las **4 esquinas** con márgenes al píxel.
 * **📥 Bandeja del sistema e inicio automático:** Minimiza la configuración junto al reloj de Windows para seguir jugando y activa el inicio automático con privilegios elevados (con opción de arrancar directamente minimizado).
