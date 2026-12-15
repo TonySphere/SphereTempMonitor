@@ -2,6 +2,13 @@
    <img width="320" height="320" alt="logo" src="https://github.com/user-attachments/assets/bef64f17-394d-4048-a18c-d6e2fac729d3" />
 
 
+# 🌡️ SphereTempMonitor
+
+**SphereTempMonitor** es un monitor de hardware y rendimiento en tiempo real, ultra ligero y 100% portable para Windows 10 y Windows 11. 
+
+Está diseñado como un *overlay* discreto y minimalista que muestra las temperaturas de tu **CPU** y **GPU**, los **FPS** en pantalla y el nivel de **batería** directamente sobre tus juegos o aplicaciones sin consumir recursos ni interrumpir tus clics.
+
+
 ## ✨ Características principales
 
 * **👻 Overlay transparente *Click-Through*:** Muestra tus métricas flotando siempre visibles (*Always on Top*) sobre juegos en pantalla completa sin bordes y sobre la barra de tareas de Windows. Los clics atraviesan el texto por completo para no interrumpir tus partidas.
