@@ -2,15 +2,13 @@
    <img width="320" height="320" alt="logo" src="https://github.com/user-attachments/assets/bef64f17-394d-4048-a18c-d6e2fac729d3" />
 
 
-
-
 ## ✨ Características principales
 
 * **👻 Overlay transparente *Click-Through*:** Muestra tus métricas flotando siempre visibles (*Always on Top*) sobre juegos en pantalla completa sin bordes y sobre la barra de tareas de Windows. Los clics atraviesan el texto por completo para no interrumpir tus partidas.
 * **🎯 Compatibilidad universal de hardware:**
-  * **CPU:** Lectura precisa para procesadores **Intel** y **AMD Ryzen** (con doble respaldo nativo del sistema).
-  * **GPU:** Soporte multi-marca para tarjetas gráficas **NVIDIA, AMD Radeon e Intel**.
-  * **FPS y Batería:** Medición real de fotogramas por segundo (`FPS`) y porcentaje de batería (`BAT`) para notebooks con alerta crítica al llegar al **20%**.
+* **CPU:** Lectura precisa para procesadores **Intel** y **AMD Ryzen** (con doble respaldo nativo del sistema).
+* **GPU:** Soporte multi-marca para tarjetas gráficas **NVIDIA, AMD Radeon e Intel**.
+* **FPS y Batería:** Medición real de fotogramas por segundo (`FPS`) y porcentaje de batería (`BAT`) para notebooks con alerta crítica al llegar al **20%**.
 * **🚦 Alertas térmicas inteligentes:** Cada temperatura cambia de color de forma independiente según su nivel: blanco neutro (`< 80 °C`), naranja de precaución (`80 °C – 90 °C`) y rojo crítico (`> 90 °C`).
 * **🎨 Modo Oscuro neón y Modo Claro minimalista:** Cambia entre el tema oscuro con diseño de circuito y texto flotante o un tema claro limpio, ajusta el tamaño de fuente y calibra su posición en cualquiera de las **4 esquinas** con márgenes al píxel.
 * **📥 Bandeja del sistema e inicio automático:** Minimiza la configuración junto al reloj de Windows para seguir jugando y activa el inicio automático con privilegios elevados (con opción de arrancar directamente minimizado).
