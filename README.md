@@ -1,4 +1,8 @@
 
+<img width="1024" height="1024" alt="logo" src="https://github.com/user-attachments/assets/6c3217a6-c444-436f-baf1-d69b8b708552" />
+
+
+
 🚀 ¿Qué es SphereTempMonitor?
 
 
