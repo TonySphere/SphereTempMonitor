@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/36388713/README.md)
+
 🚀 ¿Qué es SphereTempMonitor?
 
 
