@@ -1,133 +1,85 @@
+[README.md](https://github.com/user-attachments/files/36393717/README.md)
+✨ Características principales
 
-<img width="1024" height="1024" alt="logo" src="https://github.com/user-attachments/assets/6c3217a6-c444-436f-baf1-d69b8b708552" />
 
 
+• 👻 Overlay transparente Click-Through: Muestra tus métricas flotando siempre visibles (Always on Top) sobre juegos en pantalla completa sin bordes y sobre la barra de tareas de Windows. Los clics atraviesan el texto por completo para no interrumpir tus partidas.
 
-🚀 ¿Qué es SphereTempMonitor?
+• 🎯 Compatibilidad universal de hardware:
 
+&#x09;• CPU: Lectura precisa para procesadores Intel y AMD Ryzen (con doble respaldo nativo del sistema).
 
+&#x09;• GPU: Soporte multi-marca para tarjetas gráficas NVIDIA, AMD Radeon e Intel.
 
-SphereTempMonitor es una herramienta minimalista y portable diseñada para gamers y entusiastas del hardware que buscan un overlay discreto, elegante y libre de bloatware. A diferencia de otros monitores pesados, corre en segundo plano con consumo mínimo de RAM y CPU, flotando siempre por encima de tus juegos en pantalla completa sin bordes y sobre la barra de tareas de Windows.
+&#x09;• FPS y Batería: Medición real de fotogramas por segundo (FPS) y porcentaje de batería (BAT) para notebooks con alerta crítica al llegar al 20%.
 
+• 🚦 Alertas térmicas inteligentes: Cada temperatura cambia de color de forma independiente según su nivel: blanco neutro (< 80 °C), naranja de precaución (80 °C – 90 °C) y rojo crítico (> 90 °C).
 
+• 🎨 Modo Oscuro neón y Modo Claro minimalista: Cambia entre el tema oscuro con diseño de circuito y texto flotante o un tema claro limpio, ajusta el tamaño de fuente y calibra su posición en cualquiera de las 4 esquinas con márgenes al píxel.
 
-✨ Características Principales
+• 📥 Bandeja del sistema e inicio automático: Minimiza la configuración junto al reloj de Windows para seguir jugando y activa el inicio automático con privilegios elevados (con opción de arrancar directamente minimizado).
 
+• 📦 100% Portable: Guarda tus preferencias automáticamente en un archivo config.json junto al ejecutable sin requerir instalación.
 
 
-• 👻 Overlay Transparente Click-Through: Los clics atraviesan el texto por completo para que nunca pierdas el foco de tu partida ni hagas clics accidentales sobre los números.
 
-• 🎯 Compatibilidad Universal de Hardware:
+📥 Descarga e instalación
 
-&#x09;• 🧠 CPU: Lectura precisa para procesadores Intel y AMD Ryzen (con doble respaldo nativo del sistema).
 
-&#x09;• 🎮 GPU: Soporte multi-marca para tarjetas gráficas NVIDIA, AMD Radeon e Intel.
 
-&#x09;• ⚡ FPS: Medición real de fotogramas por segundo en tiempo real.
+No necesitas instalar Python ni dependencias adicionales:
 
-• 🚦 Alertas Térmicas Inteligentes: Cada métrica cambia de color de forma independiente según su temperatura:
+1\. Ve a la sección Releases a la derecha de esta página.
 
-&#x09;• ⚪ Normal (< 80 °C): Blanco neutro de alto contraste con sombra suave.
+2\. Descarga SphereTempMonitor.exe.
 
-&#x09;• 🟠 Precaución (80 °C – 90 °C): Naranja de advertencia.
+3\. Ejecútalo con doble clic (si Windows SmartScreen muestra un aviso por ser una app independiente, haz clic en Más información > Ejecutar de todas formas).
 
-&#x09;• 🔴 Crítico (> 90 °C): Rojo intenso de alerta térmica.
 
-• 🎨 Interfaz Personalizable (Modo Oscuro y Modo Claro):
 
-&#x09;• Alterna al instante entre un Modo Oscuro neón con texto flotante y un Modo Claro limpio y minimalista.
+🎮 Guía rápida de uso
 
-&#x09;• Ubica el overlay en cualquiera de las 4 esquinas de tu monitor, ajusta el tamaño de fuente y calibra los márgenes al píxel (lateral, superior e inferior).
 
-• 📥 Bandeja del Sistema e Inicio Automático: Minimiza la ventana de configuración a la bandeja de Windows para seguir jugando y activa el arranque automático con privilegios elevados sin ventanas emergentes de UAC.
 
-• 📦 100 % Portable: Un único ejecutable (SphereTempMonitor.exe) sin instaladores invasivos; guarda tus ajustes automáticamente en config.json junto al programa.
 
 
+Acción	Cómo hacerlo
 
-🖥️ Vista Previa
+Cambiar tema visual
 
+&#x09;Selecciona Oscuro o Claro en el menú desplegable de Apariencia.
 
+Mover el overlay
 
-💡 Tip: Arrasta tus capturas de pantalla directamente aquí cuando edites el README.md en GitHub para mostrar el Modo Oscuro, el Modo Claro y el overlay en juego.
+&#x09;Elige una de las 4 esquinas y ajusta los márgenes Lat, Sup e Inf en tiempo real.
 
+Elegir datos visibles
 
+&#x09;Marca o desmarca CPU, GPU, FPS o Batería (Notebook) según lo que necesites ver.
 
-🌙 Modo Oscuro	☀️ Modo Claro	🎮 Overlay en Pantalla
+Minimizar para jugar
 
-(Inserta captura Modo Oscuro)
+&#x09;Pulsa el botón redondeado Minimizar a la bandeja o cierra la ventana y elige minimizar.
 
-&#x09;(Inserta captura Modo Claro)	(Inserta captura Overlay)
+Volver a configurar
 
+&#x09;Haz doble clic (o clic derecho > Abrir) en el ícono de SphereTempMonitor en la bandeja del sistema.
 
+Arranque con Windows
 
+&#x09;Activa Iniciar automáticamente con Windows y marca Iniciar minimizado para que no estorbe al encender el PC.
 
 
-⬇️ Descarga e Instalación
 
 
 
-1\. Dirígete a la sección Releases en el panel derecho de este repositorio.
+⚖️ Créditos y licencias de terceros
 
-2\. Descarga el archivo SphereTempMonitor.exe de la versión más reciente.
 
-3\. Muévelo a la carpeta que prefieras (por ejemplo, tu Escritorio o una carpeta de herramientas) y ejecútalo con doble clic.
 
+Este proyecto integra componentes de código abierto para la lectura de sensores y métricas de rendimiento:
 
+• LibreHardwareMonitor (LibreHardwareMonitorLib.dll): Utilizado para la lectura de sensores térmicos de CPU y GPU (NVIDIA, AMD e Intel). Distribuido bajo la licencia Mozilla Public License 2.0 (MPL-2.0).
 
-🛡️ Nota sobre Windows SmartScreen
-
-
-
-Al tratarse de un proyecto independiente sin firma digital comercial, Windows puede mostrar una pantalla preventiva de Microsoft Defender SmartScreen la primera vez que lo abras:
-
-1\. Haz clic en Más información.
-
-2\. Presiona Ejecutar de todas formas.
-
-
-
-📋 Requisitos del Sistema
-
-
-
-
-
-Componente	Requisito
-
-Sistema Operativo
-
-&#x09;Windows 10 o Windows 11 (64 bits)
-
-Permisos
-
-&#x09;Administrador (solicitado automáticamente al abrir para leer sensores de CPU)
-
-Dependencias
-
-&#x09;Ninguna (todo viene empaquetado dentro del ejecutable)
-
-
-
-
-
-⚖️ Créditos y Licencias de Terceros
-
-
-
-SphereTempMonitor integra librerías y utilidades de código abierto desarrolladas por la comunidad. Se reconocen y agradecen explícitamente los derechos de autor de sus creadores:
-
-• 🔧 LibreHardwareMonitor (LibreHardwareMonitorLib.dll): Utilizado para la lectura de sensores térmicos de CPU y GPU (NVIDIA, AMD Radeon e Intel). Distribuido bajo la licencia Mozilla Public License 2.0 (MPL-2.0) por los colaboradores de LibreHardwareMonitor.
-
-• 📊 Intel PresentMon (PresentMon.exe): Utilizado para la captura de tiempos de fotograma (frametimes) y cálculo de FPS en tiempo real. Copyright © Intel Corporation, distribuido bajo la licencia MIT.
-
-• 🐍 Python, Pillow \& pystray: Utilizados para la interfaz gráfica, renderizado visual y gestión de la bandeja del sistema.
-
-
-
-📄 Licencia
-
-
-
-El código fuente original de SphereTempMonitor se distribuye bajo la Licencia MIT. Consulta el archivo LICENSE para más detalles.
+• Intel PresentMon (PresentMon.exe): Utilizado para la medición de tiempos de fotograma y cálculo de FPS. Copyright © Intel Corporation, distribuido bajo la licencia MIT.
 
