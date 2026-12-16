@@ -1,0 +1,14 @@
+# Rust & build artifacts
+**/target/
+**/dist/
+**/build/
+**/bin/
+**/obj/
+**/publish/
+*.pdb
+
+# Local runtime & config files
+debug_rust.txt
+config.json
+__pycache__/
+*.pyc
