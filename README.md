@@ -1,6 +1,8 @@
 <div align="center">
    <img width="320" height="320" alt="logo" src="https://github.com/user-attachments/assets/bef64f17-394d-4048-a18c-d6e2fac729d3" />
 
+<div align="center">
+  <img src="logo.png" alt="SphereTempMonitor Logo" width="110" />
   <h1>SphereTempMonitor</h1>
   <p><strong>Monitor de rendimiento y temperaturas en tiempo real ultra ligero para Windows con overlay transparente, alertas térmicas y dos ediciones disponibles: Rust (nueva) y Python (original).</strong></p>
 
@@ -26,7 +28,7 @@ En la sección de **[Releases](https://github.com/TonySphere/SphereTempMonitor/r
 
 Elige la versión que mejor se adapte a tu PC (ambas son un único `.exe` portable con permisos de Administrador automáticos):
 
-* **🦀 `SphereTempMonitorRUST.exe` (v2 — Nueva / Recomendada · ~16 MB):** Reescrita en **Rust + Win32 nativo**. Arranque instantáneo, menor consumo de RAM, recursos gráficos cargados 100% desde memoria, botón *Reset config*, sin archivos extra junto al `.exe` (requiere `.NET 8+` y `PawnIO`, ambos con instalación asistida; GPU NVIDIA).
+* **🦀 `SphereTempMonitorRUST.exe` (v2 — Nueva / Recomendada · ~16 MB):** Reescrita en **Rust + Win32 nativo**. Arranque instantáneo, menor consumo de RAM, recursos gráficos cargados 100% desde memoria, soporte **multi-GPU (NVIDIA, AMD Radeon e Intel)**, botón *Reset config* y cero archivos extra junto al `.exe` (requiere `.NET 8+` y `PawnIO`, ambos con instalación asistida).
 * **🐍 `SphereTempMonitor.exe` (v1 — Original en Python · ~28 MB):** Escrita en **Python** (empaquetada con PyInstaller). Incluye soporte **multi-GPU (NVIDIA, AMD Radeon e Intel)** y guarda la configuración en un archivo `config.json` portable junto al ejecutable.
 
 ---
@@ -36,7 +38,7 @@ Elige la versión que mejor se adapte a tu PC (ambas son un único `.exe` portab
 * **👻 Overlay transparente *Click-Through*:** Muestra tus métricas flotando siempre visibles (*Always on Top*) sobre juegos en pantalla completa sin bordes y sobre la barra de tareas. Los clics atraviesan el texto por completo para no interrumpir tus partidas.
 * **📊 Métricas en tiempo real:**
   * **CPU:** Temperatura para procesadores **Intel** y **AMD Ryzen** (vía `LibreHardwareMonitorLib` + `PawnIO`).
-  * **GPU:** Lectura de temperatura en tiempo real.
+  * **GPU:** Soporte multi-marca para tarjetas gráficas **NVIDIA, AMD Radeon e Intel** (priorizando GPU dedicada sobre integrada cuando hay ambas).
   * **FPS:** Medición real de fotogramas por segundo mediante **Intel PresentMon** (con filtrado de procesos del sistema y suavizado).
   * **Batería (Notebook):** Porcentaje nativo del sistema (`BAT`) con alerta crítica al llegar al **20%**.
 * **🚦 Alertas térmicas inteligentes:** Cada temperatura cambia de color de forma independiente: blanco neutro (`< 80 °C`), naranja de precaución (`80 °C – 90 °C`) y rojo crítico (`> 90 °C`).
@@ -54,7 +56,7 @@ Elige la versión que mejor se adapte a tu PC (ambas son un único `.exe` portab
 | **Tamaño aproximado** | **~16 MB** (1 solo `.exe`, CRT estático) | **~28 MB** (1 solo `.exe` empaquetado con PyInstaller) |
 | **Rendimiento y RAM** | Arranque instantáneo y consumo mínimo de recursos | Ligero, pero incluye el runtime de Python/Tkinter |
 | **Lectura de CPU** | Helper continuo embebido en `.NET 8+` (`CpuTempReader.exe`) + `LibreHardwareMonitorLib` 0.9.6 + `PawnIO` | `pythonnet` (`clr`) + `LibreHardwareMonitorLib.dll` + `PawnIO` |
-| **Lectura de GPU** | Nativa para **NVIDIA** (`nvml-wrapper` / NVML) | Multi-marca (**NVIDIA, AMD Radeon e Intel**) vía `LibreHardwareMonitorLib` + `pynvml` |
+| **Lectura de GPU** | Multi-marca (**NVIDIA, AMD Radeon e Intel**): `NVML` nativo para NVIDIA + respaldo `LibreHardwareMonitorLib` 0.9.6 para AMD e Intel | Multi-marca (**NVIDIA, AMD Radeon e Intel**) vía `LibreHardwareMonitorLib` + `pynvml` |
 | **Dónde guarda la config** | Registro de Windows (`HKCU\Software\SphereTempMonitor`) — **0 archivos extra** junto al `.exe` | Archivo `config.json` junto al ejecutable (config portable en carpeta/pendrive) |
 | **Extras** | Botón **Reset config**, cierre limpio de subprocesos, carga de imágenes/ícono 100% desde memoria e instalador asistido de `PawnIO` y `.NET 8` | Independiente de `.NET 8` (usa .NET Framework integrado en Windows) |
 
@@ -99,7 +101,7 @@ SphereTempMonitorRUST/
 │   └── main.rs                       # App principal en Rust (UI Win32, overlay, tray, NVML, PresentMon y gestor de helpers)
 ├── cpu_helper/
 │   ├── CpuTempReader.csproj          # Proyecto C# (.NET 8 single-file) con LibreHardwareMonitorLib 0.9.6
-│   └── Program.cs                    # Servicio liviano de lectura continua de temperatura CPU
+│   └── Program.cs                    # Servicio liviano de lectura continua de CPU y GPU multi-marca (NVIDIA, AMD e Intel)
 ├── assets/
 │   ├── logo.png                      # Logo principal (embebido en memoria)
 │   ├── fondo_negro_morado.png        # Fondo tema oscuro (embebido en memoria)
