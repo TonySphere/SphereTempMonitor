@@ -1,8 +1,7 @@
 <div align="center">
    <img width="320" height="320" alt="logo" src="https://github.com/user-attachments/assets/bef64f17-394d-4048-a18c-d6e2fac729d3" />
 
-<div align="center">
-  <img src="logo.png" alt="SphereTempMonitor Logo" width="110" />
+
   <h1>SphereTempMonitor</h1>
   <p><strong>Monitor de rendimiento y temperaturas en tiempo real ultra ligero para Windows con overlay transparente, alertas térmicas y dos ediciones disponibles: Rust (nueva) y Python (original).</strong></p>
 
