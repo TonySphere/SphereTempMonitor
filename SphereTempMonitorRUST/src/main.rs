@@ -72,6 +72,7 @@ const EMBEDDED_CPU_READER: &[u8] =
     include_bytes!(concat!(env!("OUT_DIR"), "/cpu_temp_reader.exe.bin"));
 
 const WM_MOUSELEAVE: u32 = 0x02A3;
+const WM_ERASEBKGND: u32 = 0x0014;
 const TRANSPARENT_COLOR_KEY: u32 = 0x00010101;
 const TIMER_TICK_ID: usize = 1;
 const TIMER_TOPMOST_ID: usize = 2;
@@ -1284,6 +1285,44 @@ fn calculate_window_rect(cfg: &AppConfig, text_len: usize) -> (i32, i32, i32, i3
     (x, y, width, height)
 }
 
+#[derive(Default)]
+struct OverlayRenderCache {
+    rect: (i32, i32, i32, i32),
+    visible: bool,
+    signature: String,
+    initialized: bool,
+}
+
+fn overlay_render_cache() -> &'static Mutex<OverlayRenderCache> {
+    static CACHE: OnceLock<Mutex<OverlayRenderCache>> = OnceLock::new();
+    CACHE.get_or_init(|| Mutex::new(OverlayRenderCache::default()))
+}
+
+fn build_overlay_signature(cfg: &AppConfig, segs: &[ColoredSegment]) -> String {
+    let mut sig = format!("f={};", cfg.font_size.clamp(10, 48));
+    for seg in segs {
+        sig.push_str(&seg.text);
+        sig.push('#');
+        sig.push_str(&seg.bgr_color.to_string());
+        sig.push('|');
+    }
+    sig
+}
+
+fn keep_overlay_topmost(hwnd: HWND) {
+    unsafe {
+        let _ = SetWindowPos(
+            hwnd,
+            HWND_TOPMOST,
+            0,
+            0,
+            0,
+            0,
+            SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE,
+        );
+    }
+}
+
 fn apply_overlay_now() {
     unsafe {
         if let Ok(ov_raw) = overlay_hwnd_store().lock() {
@@ -1292,22 +1331,43 @@ fn apply_overlay_now() {
                 let cfg = get_config();
                 let snap = current_sensor_state().lock().map(|g| g.clone()).unwrap_or_default();
                 let segs = build_segments(&cfg, &snap);
-                let (x, y, w, h) = calculate_window_rect(&cfg, total_text_len(&segs));
-                let show_flag = if OVERLAY_VISIBLE.load(Ordering::Relaxed) {
-                    SWP_SHOWWINDOW
+                let rect = calculate_window_rect(&cfg, total_text_len(&segs));
+                let visible = OVERLAY_VISIBLE.load(Ordering::Relaxed);
+                let sig = build_overlay_signature(&cfg, &segs);
+
+                let (need_pos, need_paint) = if let Ok(mut cache) = overlay_render_cache().lock() {
+                    let pos_changed = !cache.initialized || cache.rect != rect || cache.visible != visible;
+                    let paint_changed = !cache.initialized || cache.signature != sig || pos_changed;
+                    cache.rect = rect;
+                    cache.visible = visible;
+                    cache.signature = sig;
+                    cache.initialized = true;
+                    (pos_changed, paint_changed)
                 } else {
-                    SWP_HIDEWINDOW
+                    (true, true)
                 };
-                let _ = SetWindowPos(
-                    hwnd,
-                    HWND_TOPMOST,
-                    x,
-                    y,
-                    w,
-                    h,
-                    SWP_NOACTIVATE | show_flag,
-                );
-                let _ = InvalidateRect(hwnd, None, false);
+
+                if need_pos {
+                    let (x, y, w, h) = rect;
+                    let show_flag = if visible {
+                        SWP_SHOWWINDOW
+                    } else {
+                        SWP_HIDEWINDOW
+                    };
+                    let _ = SetWindowPos(
+                        hwnd,
+                        HWND_TOPMOST,
+                        x,
+                        y,
+                        w,
+                        h,
+                        SWP_NOACTIVATE | show_flag,
+                    );
+                }
+
+                if need_paint && visible {
+                    let _ = InvalidateRect(hwnd, None, false);
+                }
             }
         }
     }
@@ -3362,6 +3422,94 @@ fn open_settings_window() {
     }
 }
 
+unsafe fn render_overlay_scene(
+    hdc: HDC,
+    client: RECT,
+    cfg: &AppConfig,
+    segs: &[ColoredSegment],
+) {
+    let bg_brush = CreateSolidBrush(COLORREF(TRANSPARENT_COLOR_KEY));
+    let _ = FillRect(hdc, &client, bg_brush);
+    let _ = DeleteObject(bg_brush);
+
+    let font_sz = cfg.font_size.clamp(10, 48);
+    let font_name = to_wide("Segoe UI");
+    let hfont = CreateFontW(
+        -(font_sz + 4),
+        0,
+        0,
+        0,
+        FW_BOLD.0 as i32,
+        0,
+        0,
+        0,
+        DEFAULT_CHARSET.0 as u32,
+        OUT_DEFAULT_PRECIS.0 as u32,
+        CLIP_DEFAULT_PRECIS.0 as u32,
+        CLEARTYPE_QUALITY.0 as u32,
+        (DEFAULT_PITCH.0 | FF_DONTCARE.0) as u32,
+        PCWSTR(font_name.as_ptr()),
+    );
+
+    if !hfont.0.is_null() {
+        let old_font = SelectObject(hdc, hfont);
+        let _ = SetBkMode(hdc, TRANSPARENT);
+
+        let offsets = [
+            (-2, 0),
+            (2, 0),
+            (0, -2),
+            (0, 2),
+            (-1, -1),
+            (1, -1),
+            (-1, 1),
+            (1, 1),
+        ];
+        let step_x = (font_sz as f32 * 0.62).max(8.0) as i32;
+        let mut cursor_x = 10;
+
+        for seg in segs {
+            let mut wide_seg: Vec<u16> = seg.text.encode_utf16().collect();
+            let seg_w = ((seg.text.chars().count() as i32) * step_x) + 12;
+
+            let _ = SetTextColor(hdc, COLORREF(0x000A0A0A));
+            for (dx, dy) in offsets {
+                let mut shadow_rect = RECT {
+                    left: cursor_x + dx,
+                    top: client.top + dy,
+                    right: cursor_x + seg_w + dx,
+                    bottom: client.bottom + dy,
+                };
+                let _ = DrawTextW(
+                    hdc,
+                    &mut wide_seg,
+                    &mut shadow_rect,
+                    DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_NOCLIP,
+                );
+            }
+
+            let _ = SetTextColor(hdc, COLORREF(seg.bgr_color));
+            let mut text_rect = RECT {
+                left: cursor_x,
+                top: client.top,
+                right: cursor_x + seg_w,
+                bottom: client.bottom,
+            };
+            let _ = DrawTextW(
+                hdc,
+                &mut wide_seg,
+                &mut text_rect,
+                DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_NOCLIP,
+            );
+
+            cursor_x += seg_w;
+        }
+
+        let _ = SelectObject(hdc, old_font);
+        let _ = DeleteObject(hfont);
+    }
+}
+
 unsafe extern "system" fn window_proc(
     hwnd: HWND,
     msg: u32,
@@ -3371,10 +3519,11 @@ unsafe extern "system" fn window_proc(
     match msg {
         WM_CREATE => {
             add_tray_icon(hwnd);
-            let _ = SetTimer(hwnd, TIMER_TICK_ID, 1000, None);
+            let _ = SetTimer(hwnd, TIMER_TICK_ID, 500, None);
             let _ = SetTimer(hwnd, TIMER_TOPMOST_ID, 250, None);
             LRESULT(0)
         }
+        WM_ERASEBKGND => LRESULT(1),
         WM_TRAY_ICON => {
             if (lparam.0 as u32) == WM_RBUTTONUP {
                 show_tray_menu(hwnd);
@@ -3388,6 +3537,9 @@ unsafe extern "system" fn window_proc(
                     let next = !OVERLAY_VISIBLE.load(Ordering::Relaxed);
                     OVERLAY_VISIBLE.store(next, Ordering::Relaxed);
                     let _ = ShowWindow(hwnd, if next { SW_SHOWNOACTIVATE } else { SW_HIDE });
+                    if next {
+                        apply_overlay_now();
+                    }
                 }
                 CMD_EXIT_APP => {
                     let _ = PostMessageW(hwnd, WM_CLOSE, WPARAM(0), LPARAM(0));
@@ -3400,7 +3552,11 @@ unsafe extern "system" fn window_proc(
             if !OVERLAY_VISIBLE.load(Ordering::Relaxed) {
                 return LRESULT(0);
             }
-            apply_overlay_now();
+            if wparam.0 == TIMER_TOPMOST_ID {
+                keep_overlay_topmost(hwnd);
+            } else {
+                apply_overlay_now();
+            }
             LRESULT(0)
         }
         WM_PAINT => {
@@ -3410,89 +3566,27 @@ unsafe extern "system" fn window_proc(
 
             let mut client = RECT::default();
             let _ = GetClientRect(hwnd, &mut client);
+            let cw = (client.right - client.left).max(1);
+            let ch = (client.bottom - client.top).max(1);
 
             let mut ps = PAINTSTRUCT::default();
             let hdc = BeginPaint(hwnd, &mut ps);
 
-            let bg_brush = CreateSolidBrush(COLORREF(TRANSPARENT_COLOR_KEY));
-            let _ = FillRect(hdc, &client, bg_brush);
-            let _ = DeleteObject(bg_brush);
-
-            let font_sz = cfg.font_size.clamp(10, 48);
-            let font_name = to_wide("Segoe UI");
-            let hfont = CreateFontW(
-                -(font_sz + 4),
-                0,
-                0,
-                0,
-                FW_BOLD.0 as i32,
-                0,
-                0,
-                0,
-                DEFAULT_CHARSET.0 as u32,
-                OUT_DEFAULT_PRECIS.0 as u32,
-                CLIP_DEFAULT_PRECIS.0 as u32,
-                CLEARTYPE_QUALITY.0 as u32,
-                (DEFAULT_PITCH.0 | FF_DONTCARE.0) as u32,
-                PCWSTR(font_name.as_ptr()),
-            );
-
-            if !hfont.0.is_null() {
-                let old_font = SelectObject(hdc, hfont);
-                let _ = SetBkMode(hdc, TRANSPARENT);
-
-                let offsets = [
-                    (-2, 0),
-                    (2, 0),
-                    (0, -2),
-                    (0, 2),
-                    (-1, -1),
-                    (1, -1),
-                    (-1, 1),
-                    (1, 1),
-                ];
-                let step_x = (font_sz as f32 * 0.62).max(8.0) as i32;
-                let mut cursor_x = 10;
-
-                for seg in &segs {
-                    let mut wide_seg: Vec<u16> = seg.text.encode_utf16().collect();
-                    let seg_w = ((seg.text.chars().count() as i32) * step_x) + 12;
-
-                    let _ = SetTextColor(hdc, COLORREF(0x000A0A0A));
-                    for (dx, dy) in offsets {
-                        let mut shadow_rect = RECT {
-                            left: cursor_x + dx,
-                            top: client.top + dy,
-                            right: cursor_x + seg_w + dx,
-                            bottom: client.bottom + dy,
-                        };
-                        let _ = DrawTextW(
-                            hdc,
-                            &mut wide_seg,
-                            &mut shadow_rect,
-                            DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_NOCLIP,
-                        );
-                    }
-
-                    let _ = SetTextColor(hdc, COLORREF(seg.bgr_color));
-                    let mut text_rect = RECT {
-                        left: cursor_x,
-                        top: client.top,
-                        right: cursor_x + seg_w,
-                        bottom: client.bottom,
-                    };
-                    let _ = DrawTextW(
-                        hdc,
-                        &mut wide_seg,
-                        &mut text_rect,
-                        DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_NOCLIP,
-                    );
-
-                    cursor_x += seg_w;
+            let mem_dc = CreateCompatibleDC(hdc);
+            if !mem_dc.is_invalid() {
+                let mem_bm = CreateCompatibleBitmap(hdc, cw, ch);
+                if !mem_bm.is_invalid() {
+                    let old_bm = SelectObject(mem_dc, mem_bm);
+                    render_overlay_scene(mem_dc, client, &cfg, &segs);
+                    let _ = BitBlt(hdc, 0, 0, cw, ch, mem_dc, 0, 0, SRCCOPY);
+                    let _ = SelectObject(mem_dc, old_bm);
+                    let _ = DeleteObject(mem_bm);
+                } else {
+                    render_overlay_scene(hdc, client, &cfg, &segs);
                 }
-
-                let _ = SelectObject(hdc, old_font);
-                let _ = DeleteObject(hfont);
+                let _ = DeleteDC(mem_dc);
+            } else {
+                render_overlay_scene(hdc, client, &cfg, &segs);
             }
 
             let _ = EndPaint(hwnd, &ps);
